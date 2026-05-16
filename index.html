@@ -182,7 +182,7 @@
   </div>
 
   <!-- ═══════════════════════════════════════════════
-       MAIN — Titolo tonalità
+       MAIN
   ═══════════════════════════════════════════════ -->
   <main class="app-main">
 
@@ -205,143 +205,23 @@
       </button>
     </div>
 
-    <!-- ═══════════════════════════════════════════
-         CHORD CARDS GRID
-    ═══════════════════════════════════════════ -->
-    <div class="cards-grid" id="cards-grid">
+    <!-- CHORD CARDS GRID — cards generate dinamicamente da ui.js -->
+    <div class="cards-grid" id="cards-grid"></div>
 
-      <!-- Card template — ripetuta 4 volte, popolata da JS -->
-      <div class="chord-card" id="card-0" data-index="0">
-        <div class="card-header">
-          <span class="card-function">I – Tonica</span>
-          <span class="card-shape-badge">BARRÉ FORMA E</span>
-        </div>
-        <div class="card-chord-name">
-          <span class="chord-name-text" id="chord-name-0">C</span>
-          <button class="chord-name-arrow" title="Cambia accordo">∨</button>
-        </div>
-        <div class="card-diagram" id="diagram-0">
-          <!-- SVGuitar render here -->
-        </div>
-        <div class="card-footer">
-          <button class="btn-lock" id="lock-0" title="Blocca accordo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0110 0v4"/>
-            </svg>
-          </button>
-          <div class="voicing-nav">
-            <button class="btn-voicing-prev" data-index="0">&#8249;</button>
-            <span class="voicing-count" id="voicing-count-0">1 di 1</span>
-            <button class="btn-voicing-next" data-index="0">&#8250;</button>
-          </div>
-          <button class="btn-play-chord" data-index="0" title="Suona accordo">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5,3 19,12 5,21"/>
-            </svg>
-          </button>
-        </div>
-        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
-      </div>
+    <!-- SECTIONS BAR -->
+    <div class="sections-bar">
+      <span class="sections-bar-label">+ Sezione:</span>
+      <button class="btn-add-section" data-type="Verse">Verse</button>
+      <button class="btn-add-section" data-type="Chorus">Chorus</button>
+      <button class="btn-add-section" data-type="Bridge">Bridge</button>
+      <button class="btn-add-section" data-type="Pre-Chorus">Pre-Chorus</button>
+      <button class="btn-add-section" data-type="Outro">Outro</button>
+    </div>
 
-      <div class="chord-card" id="card-1" data-index="1">
-        <div class="card-header">
-          <span class="card-function">IV – Sottodominante</span>
-          <span class="card-shape-badge">BARRÉ FORMA A</span>
-        </div>
-        <div class="card-chord-name">
-          <span class="chord-name-text" id="chord-name-1">F</span>
-          <button class="chord-name-arrow">∨</button>
-        </div>
-        <div class="card-diagram" id="diagram-1"></div>
-        <div class="card-footer">
-          <button class="btn-lock" id="lock-1" title="Blocca accordo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0110 0v4"/>
-            </svg>
-          </button>
-          <div class="voicing-nav">
-            <button class="btn-voicing-prev" data-index="1">&#8249;</button>
-            <span class="voicing-count" id="voicing-count-1">1 di 1</span>
-            <button class="btn-voicing-next" data-index="1">&#8250;</button>
-          </div>
-          <button class="btn-play-chord" data-index="1" title="Suona accordo">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5,3 19,12 5,21"/>
-            </svg>
-          </button>
-        </div>
-        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
-      </div>
+    <!-- SECTIONS CONTAINER -->
+    <div id="sections-container" class="sections-container"></div>
 
-      <div class="chord-card" id="card-2" data-index="2">
-        <div class="card-header">
-          <span class="card-function">V – Dominante</span>
-          <span class="card-shape-badge">BARRÉ FORMA G</span>
-        </div>
-        <div class="card-chord-name">
-          <span class="chord-name-text" id="chord-name-2">G</span>
-          <button class="chord-name-arrow">∨</button>
-        </div>
-        <div class="card-diagram" id="diagram-2"></div>
-        <div class="card-footer">
-          <button class="btn-lock" id="lock-2" title="Blocca accordo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0110 0v4"/>
-            </svg>
-          </button>
-          <div class="voicing-nav">
-            <button class="btn-voicing-prev" data-index="2">&#8249;</button>
-            <span class="voicing-count" id="voicing-count-2">1 di 1</span>
-            <button class="btn-voicing-next" data-index="2">&#8250;</button>
-          </div>
-          <button class="btn-play-chord" data-index="2" title="Suona accordo">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5,3 19,12 5,21"/>
-            </svg>
-          </button>
-        </div>
-        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
-      </div>
-
-      <div class="chord-card" id="card-3" data-index="3">
-        <div class="card-header">
-          <span class="card-function">vi – Relativa min.</span>
-          <span class="card-shape-badge">BARRÉ FORMA G</span>
-        </div>
-        <div class="card-chord-name">
-          <span class="chord-name-text" id="chord-name-3">Am</span>
-          <button class="chord-name-arrow">∨</button>
-        </div>
-        <div class="card-diagram" id="diagram-3"></div>
-        <div class="card-footer">
-          <button class="btn-lock" id="lock-3" title="Blocca accordo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0110 0v4"/>
-            </svg>
-          </button>
-          <div class="voicing-nav">
-            <button class="btn-voicing-prev" data-index="3">&#8249;</button>
-            <span class="voicing-count" id="voicing-count-3">1 di 1</span>
-            <button class="btn-voicing-next" data-index="3">&#8250;</button>
-          </div>
-          <button class="btn-play-chord" data-index="3" title="Suona accordo">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5,3 19,12 5,21"/>
-            </svg>
-          </button>
-        </div>
-        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
-      </div>
-
-    </div><!-- /cards-grid -->
-
-    <!-- ═══════════════════════════════════════════
-         FRETBOARD SECTION
-    ═══════════════════════════════════════════ -->
+    <!-- FRETBOARD SECTION -->
     <section class="fretboard-section">
 
       <div class="fretboard-controls">
@@ -357,9 +237,7 @@
           <button class="fb-tab" id="fb-tab-chords" data-tab="chords">Accordi</button>
         </div>
 
-        <div class="fretboard-tabs-right">
-          <!-- placeholder -->
-        </div>
+        <div class="fretboard-tabs-right"></div>
       </div>
 
       <h2 class="fretboard-title" id="fretboard-title">Scala C Ionico (maggiore)</h2>
@@ -373,18 +251,16 @@
       <div class="fretboard-wrap">
         <div class="fretboard-nut"></div>
         <div id="fretboard-svg-container">
-          <!-- SVG fretboard renderizzato da renderer.js -->
+          <div id="caged-buttons" class="caged-buttons" style="display:none"></div>
           <svg id="fretboard-svg" width="100%" height="220"></svg>
         </div>
       </div>
 
     </section>
 
-  </main><!-- /app-main -->
+  </main>
 
-  <!-- ═══════════════════════════════════════════════
-       MOOD SELECT — floating bottom bar
-  ═══════════════════════════════════════════════ -->
+  <!-- MOOD SELECT — floating bottom bar -->
   <div class="mood-bar">
     <div class="mood-inner">
       <span class="mood-label">Mood:</span>

@@ -12,15 +12,12 @@ export const UI = {
   _state: null,
   _generate: null,
   _render: null,
-  _swapSourceIdx: null,   // indice card selezionata per swap
+  _swapSourceIdx: null,
 
   init(state) {
     this._state = state;
-
-    // Recupera funzioni globali (iniettate da app.js)
     this._generate = () => window.CapriceApp?.generate();
     this._render   = () => window.CapriceApp?.render();
-
     this._bindControls();
     this._bindTransport();
     this._bindCards();
@@ -32,41 +29,34 @@ export const UI = {
   _bindControls() {
     const s = this._state;
 
-    // Tonalità
     document.getElementById('sel-key')?.addEventListener('change', e => {
       s.key = e.target.value;
       this._generate();
     });
 
-    // Modo
     document.getElementById('sel-mode')?.addEventListener('change', e => {
       s.mode = e.target.value;
       this._generate();
     });
 
-    // Stile
     document.getElementById('sel-style')?.addEventListener('change', e => {
       s.style = e.target.value;
       this._generate();
     });
 
-    // Metro
     document.getElementById('sel-metro')?.addEventListener('change', e => {
       s.metro = e.target.value;
     });
 
-    // Groove
     document.getElementById('sel-groove')?.addEventListener('change', e => {
       s.groove = e.target.value;
       this._updatePatternLabel();
     });
 
-    // Chitarra
     document.getElementById('sel-guitar')?.addEventListener('change', e => {
       s.guitar = e.target.value;
     });
 
-    // Tempo slider
     const slider = document.getElementById('slider-tempo');
     if (slider) {
       slider.addEventListener('input', e => {
@@ -76,7 +66,6 @@ export const UI = {
       });
     }
 
-    // Chord chips
     document.getElementById('chord-chips')?.addEventListener('click', e => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
@@ -87,8 +76,7 @@ export const UI = {
       } else {
         s.chordOptions = s.chordOptions.filter(o => o !== key);
       }
-      // Rigenera voicing per tutti gli accordi non locked
-      s.progression.forEach((chord, i) => {
+      s.progression.forEach((chord) => {
         if (!chord.locked) {
           const voicings = Chords.getVoicings(chord.chordName, chord.chordType);
           chord.voicings = voicings;
@@ -103,27 +91,23 @@ export const UI = {
   _bindTransport() {
     const s = this._state;
 
-    // Genera
     document.getElementById('btn-generate')?.addEventListener('click', () => {
       this._animateCards();
       this._generate();
     });
 
-    // Toggle Ritmo
     document.getElementById('btn-rhythm')?.addEventListener('click', e => {
       s.rhythmEnabled = !s.rhythmEnabled;
       e.currentTarget.classList.toggle('active', s.rhythmEnabled);
       e.currentTarget.dataset.active = s.rhythmEnabled;
     });
 
-    // Toggle Accordi
     document.getElementById('btn-chords-toggle')?.addEventListener('click', e => {
       s.chordsEnabled = !s.chordsEnabled;
       e.currentTarget.classList.toggle('active', s.chordsEnabled);
       e.currentTarget.dataset.active = s.chordsEnabled;
     });
 
-    // Play/Stop
     document.getElementById('btn-play')?.addEventListener('click', () => {
       if (s.isPlaying) {
         Playback.stop();
@@ -136,17 +120,14 @@ export const UI = {
       }
     });
 
-    // Ripristina
     document.getElementById('btn-reset')?.addEventListener('click', () => {
       Playback.stop();
       s.isPlaying = false;
       this._setPlayIcon(false);
-      // Sblocca tutti
       s.progression.forEach(c => c.locked = false);
       this._generate();
     });
 
-    // MIDI export
     document.getElementById('btn-midi')?.addEventListener('click', () => {
       MidiExport.download(s);
     });
@@ -157,11 +138,9 @@ export const UI = {
     const grid = document.getElementById('cards-grid');
     if (!grid) return;
 
-    // Delegazione eventi sulla griglia
     grid.addEventListener('click', e => {
       const s = this._state;
 
-      // Lock
       const lockBtn = e.target.closest('.btn-lock');
       if (lockBtn) {
         const card = lockBtn.closest('.chord-card');
@@ -172,7 +151,6 @@ export const UI = {
         return;
       }
 
-      // Voicing prev
       const prevBtn = e.target.closest('.btn-voicing-prev');
       if (prevBtn) {
         const idx = parseInt(prevBtn.dataset.index);
@@ -186,7 +164,6 @@ export const UI = {
         return;
       }
 
-      // Voicing next
       const nextBtn = e.target.closest('.btn-voicing-next');
       if (nextBtn) {
         const idx = parseInt(nextBtn.dataset.index);
@@ -200,7 +177,6 @@ export const UI = {
         return;
       }
 
-      // Play singolo accordo
       const playBtn = e.target.closest('.btn-play-chord');
       if (playBtn) {
         const idx = parseInt(playBtn.dataset.index);
@@ -212,7 +188,6 @@ export const UI = {
         return;
       }
 
-      // Swap / riordino card con click-to-swap
       const menuBtn = e.target.closest('.btn-menu-card');
       if (menuBtn) {
         const card = menuBtn.closest('.chord-card');
@@ -226,10 +201,8 @@ export const UI = {
   // ── Swap logic ───────────────────────────
   _handleSwapClick(idx) {
     if (this._swapSourceIdx === null) {
-      // Prima selezione: segna come sorgente
       this._swapSourceIdx = idx;
       document.getElementById(`card-${idx}`)?.classList.add('swap-source');
-      // Aggiungi classe target alle altre card
       const len = this._state.progression.length;
       for (let i = 0; i < len; i++) {
         if (i !== idx) {
@@ -237,17 +210,13 @@ export const UI = {
         }
       }
     } else if (this._swapSourceIdx === idx) {
-      // Click sulla stessa card: annulla
       this._cancelSwap();
     } else {
-      // Seconda selezione: esegui swap
       const a = this._swapSourceIdx;
       const b = idx;
       const prog = this._state.progression;
-      // Scambia in AppState
       [prog[a], prog[b]] = [prog[b], prog[a]];
       this._cancelSwap();
-      // Flash feedback
       const cardA = document.getElementById(`card-${a}`);
       const cardB = document.getElementById(`card-${b}`);
       cardA?.classList.add('swap-flash');
@@ -256,7 +225,6 @@ export const UI = {
         cardA?.classList.remove('swap-flash');
         cardB?.classList.remove('swap-flash');
       }, 400);
-      // Re-render solo le due card coinvolte
       this._updateCard(a, prog[a]);
       this._updateCard(b, prog[b]);
       Renderer.renderDiagram(a, prog[a]);
@@ -278,7 +246,6 @@ export const UI = {
   _bindFretboard() {
     const s = this._state;
 
-    // Tab Scala / Accordi
     document.querySelectorAll('.fb-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.fb-tab').forEach(b => b.classList.remove('active'));
@@ -288,7 +255,6 @@ export const UI = {
       });
     });
 
-    // Subtabs Modo / Pentatonica / Forme
     document.querySelectorAll('.fb-subtab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.fb-subtab').forEach(b => b.classList.remove('active'));
@@ -298,7 +264,6 @@ export const UI = {
       });
     });
 
-    // Toggle Intervalli / Nota
     document.getElementById('fb-toggle-interval')?.addEventListener('click', () => {
       s.displayMode = 'interval';
       document.getElementById('fb-toggle-interval').classList.add('active');
@@ -323,11 +288,9 @@ export const UI = {
       const s = this._state;
       s.mood = chip.dataset.mood;
 
-      // Aggiorna UI chip
       document.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
 
-      // Sync BPM e groove dal mood
       const moodData = s._data.moods?.[s.mood];
       if (moodData) {
         s.tempo = moodData.defaultBPM;
@@ -344,39 +307,80 @@ export const UI = {
   // ── Aggiorna cards nel DOM ───────────────
   updateCards() {
     const { progression } = this._state;
-
-    // Gestisci numero cards (3/4/6)
     const grid = document.getElementById('cards-grid');
-    if (grid) {
-      grid.className = `cards-grid length-${progression.length}`;
+    if (!grid) return;
+
+    grid.className = `cards-grid length-${progression.length}`;
+
+    // Rimuovi card in eccesso
+    let existing = grid.querySelectorAll('.chord-card');
+    for (let i = existing.length - 1; i >= progression.length; i--) {
+      existing[i].remove();
     }
 
-    // Aggiorna ogni card esistente
+    // Aggiungi card mancanti
+    existing = grid.querySelectorAll('.chord-card');
+    for (let i = existing.length; i < progression.length; i++) {
+      grid.appendChild(this._createCardElement(i));
+    }
+
+    // Aggiorna tutte le card
     progression.forEach((chord, i) => {
       this._updateCard(i, chord);
     });
+  },
+
+  _createCardElement(index) {
+    const div = document.createElement('div');
+    div.className = 'chord-card';
+    div.id = `card-${index}`;
+    div.dataset.index = index;
+    div.innerHTML = `
+      <div class="card-header">
+        <span class="card-function"></span>
+        <span class="card-shape-badge"></span>
+      </div>
+      <div class="card-chord-name">
+        <span class="chord-name-text" id="chord-name-${index}"></span>
+        <button class="chord-name-arrow" title="Cambia accordo">&#8964;</button>
+      </div>
+      <div class="card-diagram" id="diagram-${index}"></div>
+      <div class="card-footer">
+        <button class="btn-lock" id="lock-${index}" title="Blocca accordo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+        </button>
+        <div class="voicing-nav">
+          <button class="btn-voicing-prev" data-index="${index}">&#8249;</button>
+          <span class="voicing-count" id="voicing-count-${index}">1 di 1</span>
+          <button class="btn-voicing-next" data-index="${index}">&#8250;</button>
+        </div>
+        <button class="btn-play-chord" data-index="${index}" title="Suona accordo">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5,3 19,12 5,21"/>
+          </svg>
+        </button>
+      </div>
+      <button class="btn-menu-card" title="Clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
+    `;
+    return div;
   },
 
   _updateCard(index, chord) {
     const card = document.getElementById(`card-${index}`);
     if (!card) return;
 
-    // Nome accordo
     const nameEl = document.getElementById(`chord-name-${index}`);
     if (nameEl) nameEl.textContent = chord.chordName;
 
-    // Funzione armonica
     const funcEl = card.querySelector('.card-function');
     if (funcEl) funcEl.textContent = chord.romanName || '';
 
-    // Badge forma
-    const shape = chord.voicings?.[chord.voicingIndex];
     this._updateShapeBadge(index, chord);
-
-    // Contatore voicing
     this._updateVoicingCount(index, chord);
 
-    // Lock state
     const lockBtn = card.querySelector('.btn-lock');
     lockBtn?.classList.toggle('locked', chord.locked);
     card.classList.toggle('locked', chord.locked);
@@ -455,7 +459,6 @@ export const UI = {
     set('sel-metro',  s.metro);
   },
 
-  // ── Play icon toggle ─────────────────────
   _setPlayIcon(playing) {
     const btn = document.getElementById('btn-play');
     if (!btn) return;
@@ -466,11 +469,10 @@ export const UI = {
     btn.classList.toggle('playing', playing);
   },
 
-  // ── Animazione carte ─────────────────────
   _animateCards() {
     document.querySelectorAll('.chord-card').forEach(card => {
       card.classList.remove('animating');
-      void card.offsetWidth; // reflow
+      void card.offsetWidth;
       card.classList.add('animating');
     });
   },
