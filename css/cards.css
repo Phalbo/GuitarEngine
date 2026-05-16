@@ -1,0 +1,365 @@
+/* ═══════════════════════════════════════════════
+   CAPRICE ENGINE — cards.css
+   Chord cards grid e singola card
+═══════════════════════════════════════════════ */
+
+/* ── Grid ───────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  width: 100%;
+}
+
+/* ── Singola card ───────────────────────────── */
+.chord-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  transition: box-shadow 0.20s, transform 0.20s;
+  cursor: default;
+  min-width: 0;
+}
+
+.chord-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.chord-card.locked {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.chord-card.active-card {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* ── Card header ────────────────────────────── */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 18px;
+}
+
+.card-function {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-shape-badge {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Nome accordo ───────────────────────────── */
+.card-chord-name {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 0 0;
+}
+
+.chord-name-text {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.chord-name-arrow {
+  font-size: 16px;
+  color: var(--ink-soft);
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.15s;
+  align-self: center;
+  margin-top: 10px;
+}
+
+.chord-name-arrow:hover { color: var(--accent); }
+
+/* ── Diagram container ──────────────────────── */
+.card-diagram {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 4px 0;
+  position: relative;
+}
+
+.card-diagram svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 180px;
+}
+
+/* Placeholder quando nessun diagramma */
+.diagram-placeholder {
+  width: 100%;
+  height: 160px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-faint);
+  font-size: 11px;
+}
+
+/* ── Card footer ────────────────────────────── */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--bg);
+  gap: 6px;
+}
+
+/* Lock button */
+.btn-lock {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  background: var(--chip-bg);
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-lock:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.btn-lock.locked {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.btn-lock svg { width: 14px; height: 14px; }
+
+/* Voicing nav */
+.voicing-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-voicing-prev,
+.btn-voicing-next {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 17px;
+  color: var(--ink-soft);
+  line-height: 1;
+  transition: background 0.12s, color 0.12s;
+}
+
+.btn-voicing-prev:hover,
+.btn-voicing-next:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.voicing-count {
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  min-width: 44px;
+  text-align: center;
+}
+
+/* Play singolo accordo */
+.btn-play-chord {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--chip-bg);
+  color: var(--ink-soft);
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.btn-play-chord:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-play-chord svg { width: 10px; height: 10px; }
+
+/* Menu card */
+.btn-menu-card {
+  position: absolute;
+  bottom: 11px;
+  right: 11px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--ink-faint);
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  line-height: 1;
+}
+
+.btn-menu-card:hover {
+  color: var(--ink-soft);
+  background: var(--chip-bg);
+}
+
+/* ── Animazione card generate ───────────────── */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chord-card.animating {
+  animation: cardIn 0.30s ease-out forwards;
+}
+
+.chord-card:nth-child(1) { animation-delay: 0ms; }
+.chord-card:nth-child(2) { animation-delay: 60ms; }
+.chord-card:nth-child(3) { animation-delay: 120ms; }
+.chord-card:nth-child(4) { animation-delay: 180ms; }
+
+/* ── Highlight playback ─────────────────────── */
+.chord-card.playing-now {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--accent-light), var(--shadow-hover);
+}
+
+/* ── 3 e 6 accordi ──────────────────────────── */
+.cards-grid.length-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cards-grid.length-6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ── Fret indicator ─────────────────────────
+   Mostra "5fr" / "7fr" per voicing non aperti  */
+.card-diagram {
+  position: relative; /* assicura contesto posizionamento */
+}
+
+.fret-indicator {
+  position: absolute;
+  top: 8px;
+  left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--bg-card);
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+
+.diagram-svg-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Swap card — stati ──────────────────────
+   Il bottone ⠿ ora gestisce drag/swap        */
+.btn-menu-card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--ink-faint);
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  cursor: grab;
+  z-index: 3;
+}
+
+.btn-menu-card:hover {
+  color: var(--ink-soft);
+  background: var(--chip-bg);
+}
+
+/* Card in modalità "pronta per swap" */
+.chord-card.swap-source {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+  background: var(--accent-bg);
+}
+
+/* Card target hover durante swap */
+.chord-card.swap-target {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Animazione scambio */
+@keyframes swapFlash {
+  0%   { background: var(--accent-bg); }
+  100% { background: var(--bg-card); }
+}
+.chord-card.swap-flash {
+  animation: swapFlash 0.35s ease-out forwards;
+}

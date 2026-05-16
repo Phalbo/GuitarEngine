@@ -1,0 +1,457 @@
+{
+  "dreamy": {
+    "label": "Dreamy",
+    "modeOptions": [
+      {
+        "mode": "Lydian",
+        "weight": 0.75
+      },
+      {
+        "mode": "Ionian",
+        "weight": 0.25
+      }
+    ],
+    "defaultBPM": 68,
+    "progressionLengths": [
+      4,
+      6
+    ],
+    "degreeWeights": {
+      "1": 0.28,
+      "2": 0.22,
+      "3": 0.08,
+      "4": 0.05,
+      "5": 0.18,
+      "6": 0.14,
+      "7": 0.05
+    },
+    "allowedExtensions": [
+      "maj7",
+      "add9",
+      "sus2"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "dreamy_arp",
+    "energy": "low",
+    "tensionStrength": 0.25
+  },
+  "melancholic": {
+    "label": "Melancholic",
+    "modeOptions": [
+      {
+        "mode": "Aeolian",
+        "weight": 0.7
+      },
+      {
+        "mode": "Dorian",
+        "weight": 0.3
+      }
+    ],
+    "defaultBPM": 60,
+    "progressionLengths": [
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.25,
+      "2": 0.05,
+      "3": 0.12,
+      "4": 0.22,
+      "5": 0.08,
+      "6": 0.18,
+      "7": 0.1
+    },
+    "allowedExtensions": [
+      "m7",
+      "add9",
+      "m9"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "slow_strum",
+    "energy": "low",
+    "tensionStrength": 0.35
+  },
+  "aggressive": {
+    "label": "Aggressive",
+    "modeOptions": [
+      {
+        "mode": "Phrygian",
+        "weight": 0.55
+      },
+      {
+        "mode": "Aeolian",
+        "weight": 0.45
+      }
+    ],
+    "defaultBPM": 140,
+    "progressionLengths": [
+      3,
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.3,
+      "2": 0.2,
+      "3": 0.08,
+      "4": 0.22,
+      "5": 0.08,
+      "6": 0.07,
+      "7": 0.05
+    },
+    "allowedExtensions": [
+      "power",
+      "m"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "punk_d",
+    "energy": "high",
+    "tensionStrength": 0.6
+  },
+  "uplifting": {
+    "label": "Uplifting",
+    "modeOptions": [
+      {
+        "mode": "Ionian",
+        "weight": 0.8
+      },
+      {
+        "mode": "Mixolydian",
+        "weight": 0.2
+      }
+    ],
+    "defaultBPM": 95,
+    "progressionLengths": [
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.28,
+      "2": 0.1,
+      "3": 0.08,
+      "4": 0.22,
+      "5": 0.22,
+      "6": 0.08,
+      "7": 0.02
+    },
+    "allowedExtensions": [
+      "maj",
+      "add9",
+      "sus4"
+    ],
+    "forceExtensions": false,
+    "preferredGroove": "pop_upstroke",
+    "energy": "high",
+    "tensionStrength": 0.5
+  },
+  "dark": {
+    "label": "Dark",
+    "modeOptions": [
+      {
+        "mode": "Phrygian",
+        "weight": 0.6
+      },
+      {
+        "mode": "Locrian",
+        "weight": 0.2
+      },
+      {
+        "mode": "Aeolian",
+        "weight": 0.2
+      }
+    ],
+    "defaultBPM": 70,
+    "progressionLengths": [
+      3,
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.28,
+      "2": 0.25,
+      "3": 0.05,
+      "4": 0.15,
+      "5": 0.05,
+      "6": 0.15,
+      "7": 0.07
+    },
+    "allowedExtensions": [
+      "m",
+      "power",
+      "m7"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "dark_pulse",
+    "energy": "low",
+    "tensionStrength": 0.7
+  },
+  "nostalgic": {
+    "label": "Nostalgic",
+    "modeOptions": [
+      {
+        "mode": "Dorian",
+        "weight": 0.5
+      },
+      {
+        "mode": "Aeolian",
+        "weight": 0.3
+      },
+      {
+        "mode": "Mixolydian",
+        "weight": 0.2
+      }
+    ],
+    "defaultBPM": 72,
+    "progressionLengths": [
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.22,
+      "2": 0.08,
+      "3": 0.15,
+      "4": 0.2,
+      "5": 0.1,
+      "6": 0.12,
+      "7": 0.13
+    },
+    "allowedExtensions": [
+      "7",
+      "add9",
+      "m7",
+      "maj7"
+    ],
+    "forceExtensions": false,
+    "preferredGroove": "medium_strum",
+    "energy": "mid",
+    "tensionStrength": 0.4
+  },
+  "cinematic": {
+    "label": "Cinematic",
+    "modeOptions": [
+      {
+        "mode": "Aeolian",
+        "weight": 0.5
+      },
+      {
+        "mode": "Dorian",
+        "weight": 0.3
+      },
+      {
+        "mode": "Phrygian",
+        "weight": 0.2
+      }
+    ],
+    "defaultBPM": 65,
+    "progressionLengths": [
+      4,
+      6
+    ],
+    "degreeWeights": {
+      "1": 0.22,
+      "2": 0.05,
+      "3": 0.2,
+      "4": 0.12,
+      "5": 0.1,
+      "6": 0.18,
+      "7": 0.13
+    },
+    "allowedExtensions": [
+      "maj7",
+      "m7",
+      "add9"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "slow_strum",
+    "energy": "low",
+    "tensionStrength": 0.45
+  },
+  "warm": {
+    "label": "Warm",
+    "modeOptions": [
+      {
+        "mode": "Mixolydian",
+        "weight": 0.5
+      },
+      {
+        "mode": "Ionian",
+        "weight": 0.5
+      }
+    ],
+    "defaultBPM": 78,
+    "progressionLengths": [
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.28,
+      "2": 0.1,
+      "3": 0.08,
+      "4": 0.24,
+      "5": 0.12,
+      "6": 0.08,
+      "7": 0.1
+    },
+    "allowedExtensions": [
+      "add9",
+      "7",
+      "maj7",
+      "sus4"
+    ],
+    "forceExtensions": false,
+    "preferredGroove": "medium_strum",
+    "energy": "mid",
+    "tensionStrength": 0.35
+  },
+  "cold": {
+    "label": "Cold",
+    "modeOptions": [
+      {
+        "mode": "Phrygian",
+        "weight": 0.55
+      },
+      {
+        "mode": "Aeolian",
+        "weight": 0.45
+      }
+    ],
+    "defaultBPM": 55,
+    "progressionLengths": [
+      3,
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.3,
+      "2": 0.18,
+      "3": 0.08,
+      "4": 0.15,
+      "5": 0.12,
+      "6": 0.12,
+      "7": 0.05
+    },
+    "allowedExtensions": [
+      "sus2",
+      "sus4",
+      "m",
+      "power"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "sparse_arp",
+    "energy": "low",
+    "tensionStrength": 0.3
+  },
+  "jazzy": {
+    "label": "Jazzy",
+    "modeOptions": [
+      {
+        "mode": "Dorian",
+        "weight": 0.45
+      },
+      {
+        "mode": "Ionian",
+        "weight": 0.35
+      },
+      {
+        "mode": "Mixolydian",
+        "weight": 0.2
+      }
+    ],
+    "defaultBPM": 90,
+    "progressionLengths": [
+      4,
+      6
+    ],
+    "degreeWeights": {
+      "1": 0.2,
+      "2": 0.25,
+      "3": 0.1,
+      "4": 0.12,
+      "5": 0.22,
+      "6": 0.08,
+      "7": 0.03
+    },
+    "allowedExtensions": [
+      "7",
+      "maj7",
+      "m7",
+      "9",
+      "m9",
+      "11",
+      "13"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "jazz_swing",
+    "energy": "mid",
+    "tensionStrength": 0.55
+  },
+  "punk": {
+    "label": "Punk",
+    "modeOptions": [
+      {
+        "mode": "Mixolydian",
+        "weight": 0.55
+      },
+      {
+        "mode": "Ionian",
+        "weight": 0.45
+      }
+    ],
+    "defaultBPM": 160,
+    "progressionLengths": [
+      3,
+      4
+    ],
+    "degreeWeights": {
+      "1": 0.3,
+      "2": 0.05,
+      "3": 0.05,
+      "4": 0.25,
+      "5": 0.22,
+      "6": 0.03,
+      "7": 0.1
+    },
+    "allowedExtensions": [
+      "power",
+      "m"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "punk_d",
+    "energy": "high",
+    "tensionStrength": 0.5
+  },
+  "psychedelic": {
+    "label": "Psychedelic",
+    "modeOptions": [
+      {
+        "mode": "Lydian",
+        "weight": 0.4
+      },
+      {
+        "mode": "Mixolydian",
+        "weight": 0.4
+      },
+      {
+        "mode": "Dorian",
+        "weight": 0.2
+      }
+    ],
+    "defaultBPM": 78,
+    "progressionLengths": [
+      4,
+      6
+    ],
+    "degreeWeights": {
+      "1": 0.2,
+      "2": 0.18,
+      "3": 0.08,
+      "4": 0.18,
+      "5": 0.1,
+      "6": 0.1,
+      "7": 0.16
+    },
+    "allowedExtensions": [
+      "7",
+      "maj7",
+      "add9",
+      "sus2",
+      "sus4"
+    ],
+    "forceExtensions": true,
+    "preferredGroove": "medium_strum",
+    "energy": "mid",
+    "tensionStrength": 0.4
+  }
+}

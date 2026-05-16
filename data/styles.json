@@ -1,0 +1,448 @@
+{
+  "Auto": {
+    "label": "Auto",
+    "modeAffinity": {
+      "Ionian": 1.0,
+      "Dorian": 1.0,
+      "Phrygian": 1.0,
+      "Lydian": 1.0,
+      "Mixolydian": 1.0,
+      "Aeolian": 1.0,
+      "Locrian": 1.0
+    },
+    "degreeBoost": {},
+    "extensionFilter": null,
+    "overrideExtensions": false,
+    "tempoRange": [
+      50,
+      180
+    ],
+    "preferredLengths": [
+      3,
+      4,
+      6
+    ],
+    "grooveAffinity": []
+  },
+  "Pop": {
+    "label": "Pop",
+    "modeAffinity": {
+      "Ionian": 1.0,
+      "Dorian": 0.4,
+      "Phrygian": 0.1,
+      "Lydian": 0.3,
+      "Mixolydian": 0.5,
+      "Aeolian": 0.7,
+      "Locrian": 0.0
+    },
+    "degreeBoost": {
+      "1": 0.2,
+      "4": 0.15,
+      "5": 0.15,
+      "6": 0.1
+    },
+    "extensionFilter": [
+      "maj",
+      "m",
+      "add9",
+      "sus4",
+      "maj7"
+    ],
+    "overrideExtensions": false,
+    "tempoRange": [
+      80,
+      130
+    ],
+    "preferredLengths": [
+      4
+    ],
+    "grooveAffinity": [
+      "pop_upstroke",
+      "medium_strum"
+    ]
+  },
+  "Rock": {
+    "label": "Rock",
+    "modeAffinity": {
+      "Ionian": 0.6,
+      "Dorian": 0.7,
+      "Phrygian": 0.4,
+      "Lydian": 0.1,
+      "Mixolydian": 0.9,
+      "Aeolian": 0.8,
+      "Locrian": 0.1
+    },
+    "degreeBoost": {
+      "1": 0.15,
+      "4": 0.15,
+      "5": 0.2,
+      "7": 0.15
+    },
+    "extensionFilter": [
+      "maj",
+      "m",
+      "power",
+      "7"
+    ],
+    "overrideExtensions": false,
+    "tempoRange": [
+      100,
+      160
+    ],
+    "preferredLengths": [
+      3,
+      4
+    ],
+    "grooveAffinity": [
+      "punk_d",
+      "medium_strum",
+      "dark_pulse"
+    ]
+  },
+  "Punk": {
+    "label": "Punk",
+    "modeAffinity": {
+      "Ionian": 0.5,
+      "Dorian": 0.3,
+      "Phrygian": 0.3,
+      "Lydian": 0.0,
+      "Mixolydian": 0.8,
+      "Aeolian": 0.5,
+      "Locrian": 0.0
+    },
+    "degreeBoost": {
+      "1": 0.2,
+      "4": 0.25,
+      "5": 0.25,
+      "7": 0.2
+    },
+    "extensionFilter": [
+      "power",
+      "m"
+    ],
+    "overrideExtensions": true,
+    "tempoRange": [
+      140,
+      200
+    ],
+    "preferredLengths": [
+      3,
+      4
+    ],
+    "grooveAffinity": [
+      "punk_d"
+    ]
+  },
+  "Blues": {
+    "label": "Blues",
+    "modeAffinity": {
+      "Ionian": 0.2,
+      "Dorian": 0.7,
+      "Phrygian": 0.2,
+      "Lydian": 0.0,
+      "Mixolydian": 1.0,
+      "Aeolian": 0.4,
+      "Locrian": 0.0
+    },
+    "degreeBoost": {
+      "1": 0.2,
+      "4": 0.25,
+      "5": 0.25
+    },
+    "extensionFilter": [
+      "7",
+      "9",
+      "m",
+      "power"
+    ],
+    "overrideExtensions": true,
+    "tempoRange": [
+      60,
+      120
+    ],
+    "preferredLengths": [
+      3,
+      4
+    ],
+    "grooveAffinity": [
+      "medium_strum",
+      "dark_pulse"
+    ]
+  },
+  "Jazz": {
+    "label": "Jazz",
+    "modeAffinity": {
+      "Ionian": 0.6,
+      "Dorian": 0.9,
+      "Phrygian": 0.1,
+      "Lydian": 0.3,
+      "Mixolydian": 0.7,
+      "Aeolian": 0.2,
+      "Locrian": 0.1
+    },
+    "degreeBoost": {
+      "2": 0.25,
+      "5": 0.25,
+      "1": 0.1
+    },
+    "extensionFilter": [
+      "7",
+      "maj7",
+      "m7",
+      "9",
+      "m9",
+      "11",
+      "13",
+      "dim7"
+    ],
+    "overrideExtensions": true,
+    "tempoRange": [
+      70,
+      140
+    ],
+    "preferredLengths": [
+      4,
+      6
+    ],
+    "grooveAffinity": [
+      "jazz_swing"
+    ]
+  },
+  "Neo Soul": {
+    "label": "Neo Soul",
+    "modeAffinity": {
+      "Ionian": 0.4,
+      "Dorian": 1.0,
+      "Phrygian": 0.1,
+      "Lydian": 0.3,
+      "Mixolydian": 0.6,
+      "Aeolian": 0.3,
+      "Locrian": 0.0
+    },
+    "degreeBoost": {
+      "2": 0.2,
+      "4": 0.15,
+      "5": 0.15,
+      "1": 0.15
+    },
+    "extensionFilter": [
+      "maj7",
+      "m7",
+      "9",
+      "m9",
+      "add9",
+      "11",
+      "sus2"
+    ],
+    "overrideExtensions": true,
+    "tempoRange": [
+      65,
+      100
+    ],
+    "preferredLengths": [
+      4,
+      6
+    ],
+    "grooveAffinity": [
+      "medium_strum",
+      "jazz_swing"
+    ]
+  },
+  "Ambient": {
+    "label": "Ambient",
+    "modeAffinity": {
+      "Ionian": 0.3,
+      "Dorian": 0.4,
+      "Phrygian": 0.3,
+      "Lydian": 1.0,
+      "Mixolydian": 0.5,
+      "Aeolian": 0.5,
+      "Locrian": 0.2
+    },
+    "degreeBoost": {
+      "1": 0.1,
+      "2": 0.2,
+      "4": 0.15,
+      "5": 0.1
+    },
+    "extensionFilter": [
+      "maj7",
+      "add9",
+      "sus2",
+      "sus4",
+      "m7"
+    ],
+    "overrideExtensions": true,
+    "tempoRange": [
+      40,
+      75
+    ],
+    "preferredLengths": [
+      3,
+      4,
+      6
+    ],
+    "grooveAffinity": [
+      "sparse_arp",
+      "dreamy_arp"
+    ]
+  },
+  "Folk": {
+    "label": "Folk",
+    "modeAffinity": {
+      "Ionian": 0.9,
+      "Dorian": 0.6,
+      "Phrygian": 0.2,
+      "Lydian": 0.2,
+      "Mixolydian": 0.8,
+      "Aeolian": 0.5,
+      "Locrian": 0.0
+    },
+    "degreeBoost": {
+      "1": 0.2,
+      "4": 0.2,
+      "5": 0.2
+    },
+    "extensionFilter": [
+      "maj",
+      "m",
+      "add9",
+      "sus2",
+      "sus4",
+      "7"
+    ],
+    "overrideExtensions": false,
+    "tempoRange": [
+      70,
+      110
+    ],
+    "preferredLengths": [
+      3,
+      4
+    ],
+    "grooveAffinity": [
+      "medium_strum",
+      "slow_strum"
+    ]
+  },
+  "Cinematic": {
+    "label": "Cinematic",
+    "modeAffinity": {
+      "Ionian": 0.3,
+      "Dorian": 0.6,
+      "Phrygian": 0.7,
+      "Lydian": 0.8,
+      "Mixolydian": 0.4,
+      "Aeolian": 0.8,
+      "Locrian": 0.3
+    },
+    "degreeBoost": {
+      "1": 0.15,
+      "3": 0.15,
+      "6": 0.15,
+      "7": 0.1
+    },
+    "extensionFilter": [
+      "maj7",
+      "m7",
+      "add9",
+      "sus2",
+      "sus4"
+    ],
+    "overrideExtensions": false,
+    "tempoRange": [
+      50,
+      90
+    ],
+    "preferredLengths": [
+      4,
+      6
+    ],
+    "grooveAffinity": [
+      "slow_strum",
+      "dreamy_arp",
+      "sparse_arp"
+    ]
+  },
+  "Alternative": {
+    "label": "Alternative",
+    "modeAffinity": {
+      "Ionian": 0.4,
+      "Dorian": 0.6,
+      "Phrygian": 0.5,
+      "Lydian": 0.3,
+      "Mixolydian": 0.7,
+      "Aeolian": 0.8,
+      "Locrian": 0.2
+    },
+    "degreeBoost": {
+      "1": 0.15,
+      "4": 0.1,
+      "6": 0.15,
+      "7": 0.15
+    },
+    "extensionFilter": [
+      "maj",
+      "m",
+      "add9",
+      "sus4",
+      "7",
+      "power"
+    ],
+    "overrideExtensions": false,
+    "tempoRange": [
+      90,
+      150
+    ],
+    "preferredLengths": [
+      3,
+      4
+    ],
+    "grooveAffinity": [
+      "medium_strum",
+      "punk_d",
+      "dark_pulse"
+    ]
+  },
+  "Progressive": {
+    "label": "Progressive",
+    "modeAffinity": {
+      "Ionian": 0.3,
+      "Dorian": 0.7,
+      "Phrygian": 0.6,
+      "Lydian": 0.8,
+      "Mixolydian": 0.6,
+      "Aeolian": 0.5,
+      "Locrian": 0.5
+    },
+    "degreeBoost": {
+      "2": 0.15,
+      "3": 0.15,
+      "6": 0.1,
+      "7": 0.15
+    },
+    "extensionFilter": [
+      "maj7",
+      "m7",
+      "add9",
+      "9",
+      "sus2",
+      "sus4",
+      "dim7"
+    ],
+    "overrideExtensions": false,
+    "tempoRange": [
+      70,
+      160
+    ],
+    "preferredLengths": [
+      4,
+      6
+    ],
+    "grooveAffinity": [
+      "medium_strum",
+      "jazz_swing",
+      "dark_pulse"
+    ]
+  }
+}

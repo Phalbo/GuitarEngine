@@ -1,0 +1,359 @@
+/* ═══════════════════════════════════════════════
+   CAPRICE ENGINE — controls.css
+   Header controls, transport bar, chips, mood bar
+═══════════════════════════════════════════════ */
+
+/* ── Header sections ────────────────────────── */
+.header-left {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.header-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ── Control group (label + input) ─────────── */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.control-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.center-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--ink-soft);
+}
+
+.info-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 600;
+  cursor: help;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+
+/* ── Select sizes ───────────────────────────── */
+.sel-small  { width: 64px; }
+.sel-medium { width: 130px; }
+.sel-standard { width: 100px; }
+
+/* ── Chord option chips ─────────────────────── */
+.chord-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chip {
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+.chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-dark);
+}
+
+.chip:active { transform: scale(0.96); }
+
+/* ── Tempo slider ───────────────────────────── */
+.tempo-group {
+  min-width: 190px;
+}
+
+.tempo-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.tempo-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  min-width: 30px;
+}
+
+.slider-tempo {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, var(--accent) 0%, var(--accent) 50%, var(--ink-faint) 50%);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  margin: 6px 0 4px;
+}
+
+.slider-tempo::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.20);
+  cursor: grab;
+  transition: transform 0.1s;
+}
+
+.slider-tempo::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.2); }
+
+.pattern-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.pattern-label {
+  font-size: 10px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.pattern-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-mid);
+  letter-spacing: 0.05em;
+}
+
+/* ── Transport bar ──────────────────────────── */
+.transport-bar {
+  background: var(--bg-transport);
+  border-bottom: 1px solid var(--ink-faint);
+  padding: 10px 24px;
+}
+
+.transport-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Genera */
+.btn-generate {
+  padding: 8px 24px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(43,75,122,0.25);
+}
+
+.btn-generate:hover {
+  background: #3A5E96;
+  box-shadow: 0 4px 12px rgba(43,75,122,0.35);
+}
+
+.btn-generate:active { transform: scale(0.97); }
+
+/* Toggles ritmo/accordi */
+.transport-toggles {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-toggle {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid transparent;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-toggle.active,
+.btn-toggle[data-active="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-toggle:hover:not(.active) {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+/* Play */
+.btn-play {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(200,113,58,0.35);
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.btn-play:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 4px 14px rgba(200,113,58,0.45);
+}
+
+.btn-play:active { transform: scale(0.94); }
+.btn-play svg { width: 16px; height: 16px; }
+
+.btn-play.playing {
+  background: var(--ink-mid);
+}
+
+/* Ripristina */
+.btn-reset {
+  padding: 7px 18px;
+  background: var(--chip-bg);
+  color: var(--ink-mid);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--ink-faint);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-reset:hover {
+  background: #E5E0D8;
+  border-color: var(--ink-soft);
+}
+
+/* MIDI export */
+.btn-midi {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  background: var(--chip-bg);
+  color: var(--ink-mid);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--ink-faint);
+  letter-spacing: 0.04em;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-midi svg { width: 14px; height: 14px; }
+
+.btn-midi:hover {
+  background: var(--blue-light);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* ── Mood bar ────────────────────────────────── */
+.mood-bar {
+  background: var(--bg-header);
+  border-top: 1px solid var(--ink-faint);
+  padding: 10px 24px;
+  position: sticky;
+  bottom: 0;
+  z-index: 90;
+}
+
+.mood-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mood-inner::-webkit-scrollbar { display: none; }
+
+.mood-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.mood-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.mood-chip {
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.mood-chip:hover {
+  background: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+.mood-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent-dark);
+}
+
+.mood-chip:active { transform: scale(0.96); }

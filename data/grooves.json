@@ -1,0 +1,373 @@
+{
+  "medium_strum": {
+    "label": "Medium Strum",
+    "timeSignature": "4/4",
+    "feel": "straight",
+    "stepsPerBar": 16,
+    "description": "Strumming standard medio",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 0.9
+      },
+      {
+        "i": 2,
+        "dir": "D",
+        "vel": 0.65
+      },
+      {
+        "i": 4,
+        "dir": "U",
+        "vel": 0.55
+      },
+      {
+        "i": 6,
+        "dir": "D",
+        "vel": 0.75
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 0.85
+      },
+      {
+        "i": 10,
+        "dir": "U",
+        "vel": 0.5
+      },
+      {
+        "i": 12,
+        "dir": "D",
+        "vel": 0.7
+      },
+      {
+        "i": 14,
+        "dir": "U",
+        "vel": 0.55
+      }
+    ],
+    "patternLabel": "D D U D D U D U"
+  },
+  "slow_strum": {
+    "label": "Slow Strum",
+    "timeSignature": "4/4",
+    "feel": "straight",
+    "stepsPerBar": 16,
+    "description": "Arpeggio lento cinematico",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 0.85
+      },
+      {
+        "i": 4,
+        "dir": "D",
+        "vel": 0.6
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 0.8
+      },
+      {
+        "i": 12,
+        "dir": "D",
+        "vel": 0.65
+      }
+    ],
+    "patternLabel": "D . . . D . . . D . . . D . . ."
+  },
+  "pop_upstroke": {
+    "label": "Pop Upstroke",
+    "timeSignature": "4/4",
+    "feel": "straight",
+    "stepsPerBar": 16,
+    "description": "Pattern pop ottavos",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 0.9
+      },
+      {
+        "i": 2,
+        "dir": "D",
+        "vel": 0.6
+      },
+      {
+        "i": 3,
+        "dir": "U",
+        "vel": 0.5
+      },
+      {
+        "i": 4,
+        "dir": "U",
+        "vel": 0.55
+      },
+      {
+        "i": 6,
+        "dir": "D",
+        "vel": 0.8
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 0.85
+      },
+      {
+        "i": 10,
+        "dir": "U",
+        "vel": 0.55
+      },
+      {
+        "i": 11,
+        "dir": "D",
+        "vel": 0.5
+      },
+      {
+        "i": 12,
+        "dir": "U",
+        "vel": 0.6
+      },
+      {
+        "i": 14,
+        "dir": "D",
+        "vel": 0.75
+      },
+      {
+        "i": 15,
+        "dir": "U",
+        "vel": 0.5
+      }
+    ],
+    "patternLabel": "D D DU U D D U DU D U"
+  },
+  "punk_d": {
+    "label": "Punk D",
+    "timeSignature": "4/4",
+    "feel": "straight",
+    "stepsPerBar": 16,
+    "description": "All downstroke punk/rock",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 1.0
+      },
+      {
+        "i": 2,
+        "dir": "D",
+        "vel": 0.9
+      },
+      {
+        "i": 4,
+        "dir": "D",
+        "vel": 0.95
+      },
+      {
+        "i": 6,
+        "dir": "D",
+        "vel": 0.85
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 1.0
+      },
+      {
+        "i": 10,
+        "dir": "D",
+        "vel": 0.9
+      },
+      {
+        "i": 12,
+        "dir": "D",
+        "vel": 0.95
+      },
+      {
+        "i": 14,
+        "dir": "D",
+        "vel": 0.85
+      }
+    ],
+    "patternLabel": "D D D D D D D D"
+  },
+  "dark_pulse": {
+    "label": "Dark Pulse",
+    "timeSignature": "4/4",
+    "feel": "straight",
+    "stepsPerBar": 16,
+    "description": "Pulsazione grave rock scuro",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 1.0
+      },
+      {
+        "i": 4,
+        "dir": "D",
+        "vel": 0.7
+      },
+      {
+        "i": 6,
+        "dir": "U",
+        "vel": 0.5
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 0.9
+      },
+      {
+        "i": 12,
+        "dir": "D",
+        "vel": 0.65
+      },
+      {
+        "i": 14,
+        "dir": "U",
+        "vel": 0.45
+      }
+    ],
+    "patternLabel": "D . . . D U . . D . . . D U . ."
+  },
+  "dreamy_arp": {
+    "label": "Dreamy Arp",
+    "timeSignature": "4/4",
+    "feel": "straight",
+    "stepsPerBar": 16,
+    "description": "Arpeggio fluttuante dreamy",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 0.7
+      },
+      {
+        "i": 2,
+        "dir": "U",
+        "vel": 0.45
+      },
+      {
+        "i": 4,
+        "dir": "D",
+        "vel": 0.6
+      },
+      {
+        "i": 6,
+        "dir": "U",
+        "vel": 0.4
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 0.65
+      },
+      {
+        "i": 10,
+        "dir": "U",
+        "vel": 0.42
+      },
+      {
+        "i": 12,
+        "dir": "D",
+        "vel": 0.58
+      },
+      {
+        "i": 14,
+        "dir": "U",
+        "vel": 0.38
+      }
+    ],
+    "patternLabel": "D U D U D U D U"
+  },
+  "sparse_arp": {
+    "label": "Sparse Arp",
+    "timeSignature": "4/4",
+    "feel": "straight",
+    "stepsPerBar": 16,
+    "description": "Arpeggio sparso ambient/cold",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 0.72
+      },
+      {
+        "i": 6,
+        "dir": "U",
+        "vel": 0.4
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 0.65
+      },
+      {
+        "i": 14,
+        "dir": "U",
+        "vel": 0.38
+      }
+    ],
+    "patternLabel": "D . . . . . U . D . . . . . U ."
+  },
+  "jazz_swing": {
+    "label": "Jazz Swing",
+    "timeSignature": "4/4",
+    "feel": "swing",
+    "swingRatio": 0.67,
+    "stepsPerBar": 16,
+    "description": "Swing jazzistico shuffle",
+    "steps": [
+      {
+        "i": 0,
+        "dir": "D",
+        "vel": 0.85
+      },
+      {
+        "i": 3,
+        "dir": "U",
+        "vel": 0.55
+      },
+      {
+        "i": 4,
+        "dir": "D",
+        "vel": 0.65
+      },
+      {
+        "i": 6,
+        "dir": "U",
+        "vel": 0.5
+      },
+      {
+        "i": 7,
+        "dir": "D",
+        "vel": 0.55
+      },
+      {
+        "i": 8,
+        "dir": "D",
+        "vel": 0.8
+      },
+      {
+        "i": 11,
+        "dir": "U",
+        "vel": 0.52
+      },
+      {
+        "i": 12,
+        "dir": "D",
+        "vel": 0.6
+      },
+      {
+        "i": 14,
+        "dir": "U",
+        "vel": 0.48
+      }
+    ],
+    "patternLabel": "D . . U D . U D D . . U D . U ."
+  }
+}

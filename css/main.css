@@ -1,0 +1,162 @@
+/* ═══════════════════════════════════════════════
+   CAPRICE ENGINE — main.css
+   Variables + Reset + Layout globale
+═══════════════════════════════════════════════ */
+
+:root {
+  /* Palette */
+  --bg:           #EDEAE4;
+  --bg-card:      #FFFFFF;
+  --bg-header:    #F5F2EC;
+  --bg-transport: #EDEAE4;
+
+  --ink:          #1A1A1A;
+  --ink-mid:      #4A4540;
+  --ink-soft:     #8A847C;
+  --ink-faint:    #C5BFB6;
+
+  --accent:       #C8713A;
+  --accent-dark:  #A05A28;
+  --accent-light: #E8C4A0;
+  --accent-bg:    #F5E8D8;
+
+  --blue:         #2B4B7A;
+  --blue-light:   #E8EDF5;
+
+  --chip-active-bg:    #C8713A;
+  --chip-active-text:  #FFFFFF;
+  --chip-bg:           #F0EDE7;
+  --chip-text:         #6A6460;
+
+  --shadow-card:  0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-hover: 0 6px 24px rgba(0,0,0,0.11), 0 2px 6px rgba(0,0,0,0.07);
+
+  --radius:       12px;
+  --radius-sm:    7px;
+  --radius-pill:  999px;
+
+  /* Fonts */
+  --font-serif:  'Cormorant Garamond', Georgia, serif;
+  --font-ui:     'Inter', -apple-system, sans-serif;
+
+  /* Spacing */
+  --gap:    16px;
+  --gap-sm: 8px;
+  --gap-xs: 4px;
+}
+
+/* ── Reset ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: inherit;
+  color: inherit;
+}
+
+select {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink);
+  border: 1px solid var(--ink-faint);
+  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  padding: 6px 28px 6px 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A847C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+svg { display: block; }
+
+/* ── Layout globale ─────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  padding: 14px 24px 12px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--ink-faint);
+  flex-wrap: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-main {
+  flex: 1;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ── Titolo tonalità ────────────────────────── */
+.key-title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 0 4px;
+  position: relative;
+}
+
+.key-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.share-btn,
+.fav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  transition: color 0.15s, background 0.15s;
+}
+.share-btn:hover, .fav-btn:hover {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+.share-btn svg, .fav-btn svg {
+  width: 17px; height: 17px;
+}
+
+/* ── Scrollbar elegante ─────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 3px; }

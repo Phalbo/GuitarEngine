@@ -1,0 +1,338 @@
+{
+  "_meta": {
+    "description": "Preferenze voicing per tipo accordo",
+    "version": "1.0"
+  },
+  "byChordType": {
+    "maj": {
+      "label": "Maggiore",
+      "priority": [
+        "open",
+        "barre",
+        "triad"
+      ],
+      "preferOpen": true,
+      "maxFret": 12,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "triad"
+    },
+    "m": {
+      "label": "Minore",
+      "priority": [
+        "open",
+        "barre",
+        "triad"
+      ],
+      "preferOpen": true,
+      "maxFret": 12,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "triad"
+    },
+    "7": {
+      "label": "Settima dom.",
+      "priority": [
+        "open",
+        "barre",
+        "partial"
+      ],
+      "preferOpen": true,
+      "maxFret": 12,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "maj"
+    },
+    "maj7": {
+      "label": "Maggiore settima",
+      "priority": [
+        "open",
+        "barre",
+        "partial"
+      ],
+      "preferOpen": true,
+      "maxFret": 10,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "maj"
+    },
+    "m7": {
+      "label": "Minore settima",
+      "priority": [
+        "open",
+        "barre",
+        "partial"
+      ],
+      "preferOpen": true,
+      "maxFret": 10,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "m"
+    },
+    "9": {
+      "label": "Nona dom.",
+      "priority": [
+        "barre",
+        "partial",
+        "open"
+      ],
+      "preferOpen": false,
+      "maxFret": 12,
+      "minFret": 2,
+      "allowPartial": true,
+      "fallback": "7"
+    },
+    "m9": {
+      "label": "Minore nona",
+      "priority": [
+        "barre",
+        "partial",
+        "open"
+      ],
+      "preferOpen": false,
+      "maxFret": 12,
+      "minFret": 2,
+      "allowPartial": true,
+      "fallback": "m7"
+    },
+    "add9": {
+      "label": "Add9",
+      "priority": [
+        "open",
+        "barre",
+        "partial"
+      ],
+      "preferOpen": true,
+      "maxFret": 10,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "maj"
+    },
+    "sus2": {
+      "label": "Sus2",
+      "priority": [
+        "open",
+        "barre",
+        "partial"
+      ],
+      "preferOpen": true,
+      "maxFret": 10,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "maj"
+    },
+    "sus4": {
+      "label": "Sus4",
+      "priority": [
+        "open",
+        "barre",
+        "partial"
+      ],
+      "preferOpen": true,
+      "maxFret": 10,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "maj"
+    },
+    "power": {
+      "label": "Power Chord",
+      "priority": [
+        "power"
+      ],
+      "preferOpen": false,
+      "maxFret": 12,
+      "minFret": 0,
+      "allowPartial": false,
+      "fallback": "m"
+    },
+    "dim": {
+      "label": "Diminuito",
+      "priority": [
+        "open",
+        "barre",
+        "partial"
+      ],
+      "preferOpen": true,
+      "maxFret": 12,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "m"
+    },
+    "dim7": {
+      "label": "Diminuito settima",
+      "priority": [
+        "barre",
+        "open",
+        "partial"
+      ],
+      "preferOpen": false,
+      "maxFret": 12,
+      "minFret": 0,
+      "allowPartial": true,
+      "fallback": "dim"
+    }
+  },
+  "byMood": {
+    "jazzy": {
+      "preferTypes": [
+        "7",
+        "maj7",
+        "m7",
+        "9",
+        "m9",
+        "13",
+        "11"
+      ],
+      "avoidTypes": [
+        "power",
+        "sus2"
+      ]
+    },
+    "punk": {
+      "preferTypes": [
+        "power",
+        "m"
+      ],
+      "avoidTypes": [
+        "maj7",
+        "m7",
+        "9",
+        "11",
+        "13"
+      ]
+    },
+    "aggressive": {
+      "preferTypes": [
+        "power",
+        "m"
+      ],
+      "avoidTypes": [
+        "maj7",
+        "add9",
+        "sus2"
+      ]
+    },
+    "dreamy": {
+      "preferTypes": [
+        "maj7",
+        "add9",
+        "sus2"
+      ],
+      "avoidTypes": [
+        "power",
+        "7"
+      ]
+    },
+    "cold": {
+      "preferTypes": [
+        "sus2",
+        "sus4",
+        "m"
+      ],
+      "avoidTypes": [
+        "7",
+        "9",
+        "13"
+      ]
+    },
+    "cinematic": {
+      "preferTypes": [
+        "maj7",
+        "m7",
+        "add9"
+      ],
+      "avoidTypes": [
+        "power"
+      ]
+    },
+    "warm": {
+      "preferTypes": [
+        "add9",
+        "7",
+        "sus4"
+      ],
+      "avoidTypes": [
+        "power",
+        "dim"
+      ]
+    },
+    "melancholic": {
+      "preferTypes": [
+        "m",
+        "m7",
+        "m9",
+        "add9"
+      ],
+      "avoidTypes": [
+        "power",
+        "aug"
+      ]
+    },
+    "uplifting": {
+      "preferTypes": [
+        "maj",
+        "add9",
+        "sus4"
+      ],
+      "avoidTypes": [
+        "dim",
+        "dim7",
+        "power"
+      ]
+    },
+    "dark": {
+      "preferTypes": [
+        "m",
+        "power",
+        "m7"
+      ],
+      "avoidTypes": [
+        "maj7",
+        "add9"
+      ]
+    },
+    "nostalgic": {
+      "preferTypes": [
+        "7",
+        "add9",
+        "m7",
+        "maj7"
+      ],
+      "avoidTypes": [
+        "power"
+      ]
+    },
+    "psychedelic": {
+      "preferTypes": [
+        "7",
+        "sus2",
+        "sus4",
+        "maj7",
+        "add9"
+      ],
+      "avoidTypes": [
+        "power"
+      ]
+    }
+  },
+  "fallbackChain": [
+    "maj7",
+    "maj",
+    "m7",
+    "m",
+    "7",
+    "maj",
+    "add9",
+    "maj",
+    "sus2",
+    "maj",
+    "sus4",
+    "maj",
+    "9",
+    "7",
+    "m9",
+    "m7",
+    "power",
+    "m"
+  ]
+}

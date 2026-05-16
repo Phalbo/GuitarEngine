@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapriceEngine — Guitar First</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Librerie locali -->
+  <script src="libs/tonal.min.js"></script>
+  <script src="libs/svguitar.umd.js"></script>
+  <script src="libs/midiwriter.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/fretboard.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       HEADER — ROW 1
+  ═══════════════════════════════════════════════ -->
+  <header class="app-header">
+
+    <!-- LEFT: tonalità + modo + stile -->
+    <div class="header-left">
+      <div class="control-group">
+        <label class="control-label">Tonalità <span class="info-dot">i</span></label>
+        <select id="sel-key" class="sel-standard">
+          <option value="C">C</option>
+          <option value="C#">C#</option>
+          <option value="D">D</option>
+          <option value="Eb">Eb</option>
+          <option value="E">E</option>
+          <option value="F">F</option>
+          <option value="F#">F#</option>
+          <option value="G">G</option>
+          <option value="Ab">Ab</option>
+          <option value="A">A</option>
+          <option value="Bb">Bb</option>
+          <option value="B">B</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Modo</label>
+        <select id="sel-mode" class="sel-standard">
+          <option value="Auto">Auto</option>
+          <option value="Ionian">Ionian</option>
+          <option value="Dorian">Dorian</option>
+          <option value="Phrygian">Phrygian</option>
+          <option value="Lydian">Lydian</option>
+          <option value="Mixolydian">Mixolydian</option>
+          <option value="Aeolian">Aeolian</option>
+          <option value="Locrian">Locrian</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Stile <span class="info-dot">i</span></label>
+        <select id="sel-style" class="sel-standard">
+          <option value="Auto">Tutti</option>
+          <option value="Pop">Pop</option>
+          <option value="Rock">Rock</option>
+          <option value="Punk">Punk</option>
+          <option value="Blues">Blues</option>
+          <option value="Jazz">Jazz</option>
+          <option value="Neo Soul">Neo Soul</option>
+          <option value="Ambient">Ambient</option>
+          <option value="Folk">Folk</option>
+          <option value="Cinematic">Cinematic</option>
+          <option value="Alternative">Alternative</option>
+          <option value="Progressive">Progressive</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CENTER: opzioni accordi -->
+    <div class="header-center">
+      <div class="control-label center-label">Opzioni Accordi</div>
+      <div class="chord-chips" id="chord-chips">
+        <button class="chip active" data-chip="open">Aperti</button>
+        <button class="chip active" data-chip="barre">Barré</button>
+        <button class="chip" data-chip="triad">Triadi</button>
+        <button class="chip" data-chip="power">Power</button>
+        <button class="chip" data-chip="seventh">Settime</button>
+        <button class="chip" data-chip="sus">Sus / add9</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: metro + groove + chitarra + tempo -->
+    <div class="header-right">
+      <div class="control-group">
+        <label class="control-label">Metro</label>
+        <select id="sel-metro" class="sel-small">
+          <option value="4/4">4/4</option>
+          <option value="3/4">3/4</option>
+          <option value="6/8">6/8</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Groove</label>
+        <select id="sel-groove" class="sel-medium">
+          <option value="medium_strum">Groove 1</option>
+          <option value="slow_strum">Groove 2</option>
+          <option value="pop_upstroke">Groove 3</option>
+          <option value="punk_d">Punk D</option>
+          <option value="dark_pulse">Dark Pulse</option>
+          <option value="dreamy_arp">Dreamy Arp</option>
+          <option value="sparse_arp">Sparse Arp</option>
+          <option value="jazz_swing">Jazz Swing</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">Chitarra</label>
+        <select id="sel-guitar" class="sel-medium">
+          <option value="standard">Acustica</option>
+          <option value="electric">Elettrica</option>
+          <option value="classical">Classica</option>
+        </select>
+      </div>
+
+      <div class="control-group tempo-group">
+        <div class="tempo-row">
+          <label class="control-label">Tempo</label>
+          <span class="tempo-value" id="tempo-display">80</span>
+        </div>
+        <input type="range" id="slider-tempo" class="slider-tempo"
+               min="40" max="220" value="80" step="1" />
+        <div class="pattern-row">
+          <span class="pattern-label">Pattern di pennata:</span>
+          <span class="pattern-value" id="pattern-display">D D U D D U D U</span>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       HEADER — ROW 2 — Transport Controls
+  ═══════════════════════════════════════════════ -->
+  <div class="transport-bar">
+    <div class="transport-inner">
+
+      <button class="btn-generate" id="btn-generate">Genera</button>
+
+      <div class="transport-toggles">
+        <button class="btn-toggle" id="btn-rhythm" data-active="false">Ritmo</button>
+        <button class="btn-toggle active" id="btn-chords-toggle" data-active="true">Accordi</button>
+      </div>
+
+      <button class="btn-play" id="btn-play" title="Play / Stop">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5,3 19,12 5,21"/>
+        </svg>
+        <svg class="icon-stop" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+          <rect x="4" y="4" width="6" height="16"/>
+          <rect x="14" y="4" width="6" height="16"/>
+        </svg>
+      </button>
+
+      <button class="btn-reset" id="btn-reset">Ripristina</button>
+
+      <button class="btn-midi" id="btn-midi" title="Esporta MIDI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        MIDI
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN — Titolo tonalità
+  ═══════════════════════════════════════════════ -->
+  <main class="app-main">
+
+    <div class="key-title-bar">
+      <button class="share-btn" title="Condividi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </button>
+
+      <h1 class="key-title" id="key-title">C Ionico (maggiore)</h1>
+
+      <button class="fav-btn" title="Salva preferito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CHORD CARDS GRID
+    ═══════════════════════════════════════════ -->
+    <div class="cards-grid" id="cards-grid">
+
+      <!-- Card template — ripetuta 4 volte, popolata da JS -->
+      <div class="chord-card" id="card-0" data-index="0">
+        <div class="card-header">
+          <span class="card-function">I – Tonica</span>
+          <span class="card-shape-badge">BARRÉ FORMA E</span>
+        </div>
+        <div class="card-chord-name">
+          <span class="chord-name-text" id="chord-name-0">C</span>
+          <button class="chord-name-arrow" title="Cambia accordo">∨</button>
+        </div>
+        <div class="card-diagram" id="diagram-0">
+          <!-- SVGuitar render here -->
+        </div>
+        <div class="card-footer">
+          <button class="btn-lock" id="lock-0" title="Blocca accordo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </button>
+          <div class="voicing-nav">
+            <button class="btn-voicing-prev" data-index="0">&#8249;</button>
+            <span class="voicing-count" id="voicing-count-0">1 di 1</span>
+            <button class="btn-voicing-next" data-index="0">&#8250;</button>
+          </div>
+          <button class="btn-play-chord" data-index="0" title="Suona accordo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,3 19,12 5,21"/>
+            </svg>
+          </button>
+        </div>
+        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
+      </div>
+
+      <div class="chord-card" id="card-1" data-index="1">
+        <div class="card-header">
+          <span class="card-function">IV – Sottodominante</span>
+          <span class="card-shape-badge">BARRÉ FORMA A</span>
+        </div>
+        <div class="card-chord-name">
+          <span class="chord-name-text" id="chord-name-1">F</span>
+          <button class="chord-name-arrow">∨</button>
+        </div>
+        <div class="card-diagram" id="diagram-1"></div>
+        <div class="card-footer">
+          <button class="btn-lock" id="lock-1" title="Blocca accordo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </button>
+          <div class="voicing-nav">
+            <button class="btn-voicing-prev" data-index="1">&#8249;</button>
+            <span class="voicing-count" id="voicing-count-1">1 di 1</span>
+            <button class="btn-voicing-next" data-index="1">&#8250;</button>
+          </div>
+          <button class="btn-play-chord" data-index="1" title="Suona accordo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,3 19,12 5,21"/>
+            </svg>
+          </button>
+        </div>
+        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
+      </div>
+
+      <div class="chord-card" id="card-2" data-index="2">
+        <div class="card-header">
+          <span class="card-function">V – Dominante</span>
+          <span class="card-shape-badge">BARRÉ FORMA G</span>
+        </div>
+        <div class="card-chord-name">
+          <span class="chord-name-text" id="chord-name-2">G</span>
+          <button class="chord-name-arrow">∨</button>
+        </div>
+        <div class="card-diagram" id="diagram-2"></div>
+        <div class="card-footer">
+          <button class="btn-lock" id="lock-2" title="Blocca accordo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </button>
+          <div class="voicing-nav">
+            <button class="btn-voicing-prev" data-index="2">&#8249;</button>
+            <span class="voicing-count" id="voicing-count-2">1 di 1</span>
+            <button class="btn-voicing-next" data-index="2">&#8250;</button>
+          </div>
+          <button class="btn-play-chord" data-index="2" title="Suona accordo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,3 19,12 5,21"/>
+            </svg>
+          </button>
+        </div>
+        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
+      </div>
+
+      <div class="chord-card" id="card-3" data-index="3">
+        <div class="card-header">
+          <span class="card-function">vi – Relativa min.</span>
+          <span class="card-shape-badge">BARRÉ FORMA G</span>
+        </div>
+        <div class="card-chord-name">
+          <span class="chord-name-text" id="chord-name-3">Am</span>
+          <button class="chord-name-arrow">∨</button>
+        </div>
+        <div class="card-diagram" id="diagram-3"></div>
+        <div class="card-footer">
+          <button class="btn-lock" id="lock-3" title="Blocca accordo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </button>
+          <div class="voicing-nav">
+            <button class="btn-voicing-prev" data-index="3">&#8249;</button>
+            <span class="voicing-count" id="voicing-count-3">1 di 1</span>
+            <button class="btn-voicing-next" data-index="3">&#8250;</button>
+          </div>
+          <button class="btn-play-chord" data-index="3" title="Suona accordo">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5,3 19,12 5,21"/>
+            </svg>
+          </button>
+        </div>
+        <button class="btn-menu-card" title="Tieni premuto per spostare — clicca per scambiare posizione" aria-label="Scambia posizione card">⇄</button>
+      </div>
+
+    </div><!-- /cards-grid -->
+
+    <!-- ═══════════════════════════════════════════
+         FRETBOARD SECTION
+    ═══════════════════════════════════════════ -->
+    <section class="fretboard-section">
+
+      <div class="fretboard-controls">
+        <div class="fretboard-tabs-left">
+          <div class="fb-toggle-group">
+            <button class="fb-toggle active" id="fb-toggle-interval">Intervalli</button>
+            <button class="fb-toggle" id="fb-toggle-note">Nota</button>
+          </div>
+        </div>
+
+        <div class="fretboard-tabs-center">
+          <button class="fb-tab active" id="fb-tab-scale" data-tab="scale">Scala</button>
+          <button class="fb-tab" id="fb-tab-chords" data-tab="chords">Accordi</button>
+        </div>
+
+        <div class="fretboard-tabs-right">
+          <!-- placeholder -->
+        </div>
+      </div>
+
+      <h2 class="fretboard-title" id="fretboard-title">Scala C Ionico (maggiore)</h2>
+
+      <div class="fretboard-subtabs">
+        <button class="fb-subtab active" data-subtab="mode">Modo</button>
+        <button class="fb-subtab" data-subtab="pentatonic">Pentatonica</button>
+        <button class="fb-subtab" data-subtab="forms">Forme</button>
+      </div>
+
+      <div class="fretboard-wrap">
+        <div class="fretboard-nut"></div>
+        <div id="fretboard-svg-container">
+          <!-- SVG fretboard renderizzato da renderer.js -->
+          <svg id="fretboard-svg" width="100%" height="220"></svg>
+        </div>
+      </div>
+
+    </section>
+
+  </main><!-- /app-main -->
+
+  <!-- ═══════════════════════════════════════════════
+       MOOD SELECT — floating bottom bar
+  ═══════════════════════════════════════════════ -->
+  <div class="mood-bar">
+    <div class="mood-inner">
+      <span class="mood-label">Mood:</span>
+      <div class="mood-chips" id="mood-chips">
+        <button class="mood-chip active" data-mood="warm">Warm</button>
+        <button class="mood-chip" data-mood="dreamy">Dreamy</button>
+        <button class="mood-chip" data-mood="melancholic">Melancholic</button>
+        <button class="mood-chip" data-mood="aggressive">Aggressive</button>
+        <button class="mood-chip" data-mood="uplifting">Uplifting</button>
+        <button class="mood-chip" data-mood="dark">Dark</button>
+        <button class="mood-chip" data-mood="nostalgic">Nostalgic</button>
+        <button class="mood-chip" data-mood="cinematic">Cinematic</button>
+        <button class="mood-chip" data-mood="cold">Cold</button>
+        <button class="mood-chip" data-mood="jazzy">Jazzy</button>
+        <button class="mood-chip" data-mood="punk">Punk</button>
+        <button class="mood-chip" data-mood="psychedelic">Psychedelic</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Modules -->
+  <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
