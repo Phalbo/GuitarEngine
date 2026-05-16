@@ -1,6 +1,5 @@
 /* ═══════════════════════════════════════════════
    CAPRICE ENGINE — fretboard.css
-   Sezione fretboard e visualizzazione scala
 ═══════════════════════════════════════════════ */
 
 .fretboard-section {
@@ -13,7 +12,6 @@
   gap: 10px;
 }
 
-/* ── Barra controlli fretboard ──────────────── */
 .fretboard-controls {
   display: flex;
   align-items: center;
@@ -34,7 +32,6 @@
   padding: 3px;
 }
 
-/* Tabs Scala / Accordi */
 .fb-tab {
   padding: 5px 18px;
   border-radius: var(--radius-pill);
@@ -51,11 +48,8 @@
   box-shadow: 0 1px 4px rgba(0,0,0,0.08);
 }
 
-.fb-tab:hover:not(.active) {
-  color: var(--ink);
-}
+.fb-tab:hover:not(.active) { color: var(--ink); }
 
-/* Toggle Intervalli / Nota */
 .fb-toggle-group {
   display: flex;
   flex-direction: column;
@@ -82,7 +76,6 @@
   border-color: var(--ink-faint);
 }
 
-/* ── Titolo fretboard ───────────────────────── */
 .fretboard-title {
   font-family: var(--font-serif);
   font-size: 20px;
@@ -92,7 +85,6 @@
   letter-spacing: 0.01em;
 }
 
-/* ── Sottotabs Modo / Pentatonica / Forme ───── */
 .fretboard-subtabs {
   display: flex;
   align-items: center;
@@ -116,11 +108,8 @@
   border-bottom-color: var(--accent);
 }
 
-.fb-subtab:hover:not(.active) {
-  color: var(--ink-mid);
-}
+.fb-subtab:hover:not(.active) { color: var(--ink-mid); }
 
-/* ── Fretboard SVG wrapper ──────────────────── */
 .fretboard-wrap {
   position: relative;
   overflow-x: auto;
@@ -133,28 +122,13 @@
   border-radius: 2px;
 }
 
-#fretboard-svg-container {
-  min-width: 700px;
-}
+#fretboard-svg-container { min-width: 700px; }
 
-/* ── SVG fretboard elementi ─────────────────── */
-#fretboard-svg {
-  overflow: visible;
-}
+#fretboard-svg { overflow: visible; }
 
-/* Corde */
-.fb-string {
-  stroke: var(--ink-soft);
-  stroke-width: 1;
-}
+.fb-string { stroke: var(--ink-soft); stroke-width: 1; }
+.fb-fret   { stroke: var(--ink-faint); stroke-width: 1; }
 
-/* Tasti (linee verticali) */
-.fb-fret {
-  stroke: var(--ink-faint);
-  stroke-width: 1;
-}
-
-/* Nut (capotasto) */
 .fretboard-nut {
   width: 6px;
   background: var(--ink-mid);
@@ -163,22 +137,13 @@
   flex-shrink: 0;
 }
 
-/* Dots posizione (3,5,7,9,12) */
-.fb-position-dot {
-  fill: var(--ink-faint);
-}
+.fb-position-dot { fill: var(--ink-faint); }
 
-/* Note normali */
 .fb-note {
   cursor: pointer;
-  transition: transform 0.12s;
 }
 
-.fb-note:hover { transform: scale(1.15); }
-
-.fb-note-circle {
-  fill: var(--ink);
-}
+.fb-note-circle { fill: var(--ink); }
 
 .fb-note-text {
   fill: #fff;
@@ -190,22 +155,11 @@
   pointer-events: none;
 }
 
-/* Root note */
-.fb-note.root .fb-note-circle {
-  fill: #C0392B;
-}
+.fb-note.root .fb-note-circle   { fill: #C0392B; }
+.fb-note.pentatonic .fb-note-circle { fill: var(--blue); }
+.fb-note.out-of-scale { opacity: 0.18; }
+.fb-note.out-of-caged { opacity: 0.2; }
 
-/* Pentatonica overlay */
-.fb-note.pentatonic .fb-note-circle {
-  fill: var(--blue);
-}
-
-/* Note fuori scala (dimmed) */
-.fb-note.out-of-scale {
-  opacity: 0.18;
-}
-
-/* Numero fret label */
 .fb-fret-label {
   fill: var(--ink-faint);
   font-family: var(--font-ui);
@@ -213,7 +167,47 @@
   text-anchor: middle;
 }
 
-/* ── Legenda fretboard ──────────────────────── */
+/* ── CAGED Forms ─────────────────────────── */
+.caged-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 0 4px;
+}
+
+.caged-btn {
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  background: var(--chip-bg);
+  border: 1px solid var(--ink-faint);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.caged-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent-light);
+}
+
+.caged-btn.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.caged-highlight {
+  fill: rgba(200, 113, 58, 0.08);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+
+/* ── Legenda ─────────────────────────────── */
 .fretboard-legend {
   display: flex;
   align-items: center;
@@ -238,6 +232,6 @@
   flex-shrink: 0;
 }
 
-.legend-dot.root    { background: #C0392B; }
-.legend-dot.scale   { background: var(--ink); }
-.legend-dot.penta   { background: var(--blue); }
+.legend-dot.root  { background: #C0392B; }
+.legend-dot.scale { background: var(--ink); }
+.legend-dot.penta { background: var(--blue); }

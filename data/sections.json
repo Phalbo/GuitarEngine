@@ -1,0 +1,32 @@
+{
+  "Verse": {
+    "label": "VERSE",
+    "degrees": [2, 6, 4, 1],
+    "bpmOffset": -8,
+    "tension": 0.3
+  },
+  "Chorus": {
+    "label": "CHORUS",
+    "degrees": [1, 4, 5, 1],
+    "bpmOffset": 0,
+    "tension": 0.7
+  },
+  "Bridge": {
+    "label": "BRIDGE",
+    "degrees": [4, 4, 5, 6],
+    "bpmOffset": 4,
+    "tension": 0.9
+  },
+  "Pre-Chorus": {
+    "label": "PRE-CHORUS",
+    "degrees": [5, 5, 4, 5],
+    "bpmOffset": 2,
+    "tension": 0.6
+  },
+  "Outro": {
+    "label": "OUTRO",
+    "degrees": [1, 4, 1, 5],
+    "bpmOffset": -12,
+    "tension": 0.1
+  }
+}
